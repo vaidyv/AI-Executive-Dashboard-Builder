@@ -175,7 +175,7 @@ with cols[1].container(border=True, height="stretch"):
 
 cols = st.columns(2)
 
-# Bar chart: unit price by sales rep
+# Bar chart: total sales by sales rep
 with cols[0].container(border=True, height="stretch"):
     st.subheader("Total Sales by Sales Rep")
     if filtered_df.empty:
@@ -188,7 +188,7 @@ with cols[0].container(border=True, height="stretch"):
 
         sorted_reps = (
             agg_df.groupby('sales_rep')['total_sales']
-            .mean()
+            .sum()
             .sort_values(ascending=False)
             .index
         )
